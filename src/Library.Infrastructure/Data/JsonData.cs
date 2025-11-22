@@ -173,6 +173,16 @@ public class JsonData
         return populated;
     }
 
+    public List<Book> GetPopulatedBooks(IEnumerable<Book> books)
+    {
+        List<Book> populated = new List<Book>();
+        foreach (Book book in books)
+        {
+            populated.Add(GetPopulatedBook(book));
+        }
+        return populated;
+    }
+
     public Book GetPopulatedBook(Book b)
     {
         Book populated = new Book
@@ -182,7 +192,8 @@ public class JsonData
             AuthorId = b.AuthorId,
             Genre = b.Genre,
             ISBN = b.ISBN,
-            ImageName = b.ImageName
+            ImageName = b.ImageName,
+            BookItems = new List<BookItem>()
         };
 
         foreach (Author a in Authors!)
@@ -195,6 +206,29 @@ public class JsonData
                     Name = a.Name
                 };
                 break;
+            }
+        }
+
+        // Populate BookItems for this book - only include available (not currently loaned) copies
+        foreach (BookItem bi in BookItems!)
+        {
+            if (bi.BookId == b.Id)
+            {
+                // Check if this BookItem is currently loaned out (has an active loan with no return date)
+                bool isCurrentlyLoaned = Loans!.Any(loan => 
+                    loan.BookItemId == bi.Id && loan.ReturnDate == null);
+                
+                // Only add BookItems that are not currently loaned out
+                if (!isCurrentlyLoaned)
+                {
+                    populated.BookItems.Add(new BookItem
+                    {
+                        Id = bi.Id,
+                        BookId = bi.BookId,
+                        AcquisitionDate = bi.AcquisitionDate,
+                        Condition = bi.Condition
+                    });
+                }
             }
         }
 
