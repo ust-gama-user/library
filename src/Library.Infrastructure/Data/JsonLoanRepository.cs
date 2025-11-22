@@ -52,4 +52,19 @@ public class JsonLoanRepository : ILoanRepository
             await _jsonData.LoadData();
         }
     }
+
+    public async Task<Loan?> GetActiveLoanForBookItem(int bookItemId)
+    {
+        await _jsonData.EnsureDataLoaded();
+
+        foreach (Loan loan in _jsonData.Loans!)
+        {
+            if (loan.BookItemId == bookItemId && loan.ReturnDate == null)
+            {
+                Loan populated = _jsonData.GetPopulatedLoan(loan);
+                return populated;
+            }
+        }
+        return null;
+    }
 }
