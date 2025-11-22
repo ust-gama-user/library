@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "BookId": 1,
+    "AcquisitionDate": "2023-01-15T00:00:00",
+    "Condition": "New"
+  },
+  {
+    "Id": 2,
+    "BookId": 1,
+    "AcquisitionDate": "2023-02-20T00:00:00",
+    "Condition": "Good"
+  },
+  {
+    "Id": 3,
+    "BookId": 2,
+    "AcquisitionDate": "2023-03-10T00:00:00",
+    "Condition": "New"
+  },
+  {
+    "Id": 4,
+    "BookId": 3,
+    "AcquisitionDate": "2023-04-05T00:00:00",
+    "Condition": "Good"
+  }
+]

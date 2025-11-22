@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 1,
+    "Name": "John Doe",
+    "MembershipStart": "2024-01-01T00:00:00",
+    "MembershipEnd": "2025-01-01T00:00:00",
+    "ImageName": "john.jpg"
+  },
+  {
+    "Id": 2,
+    "Name": "Jane Smith",
+    "MembershipStart": "2024-06-15T00:00:00",
+    "MembershipEnd": "2025-06-15T00:00:00",
+    "ImageName": "jane.jpg"
+  }
+]

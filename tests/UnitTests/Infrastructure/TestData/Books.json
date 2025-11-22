@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "Title": "Harry Potter and the Philosopher's Stone",
+    "AuthorId": 1,
+    "Genre": "Fantasy",
+    "ISBN": "978-0-7475-3269-9",
+    "ImageName": "hp1.jpg"
+  },
+  {
+    "Id": 2,
+    "Title": "1984",
+    "AuthorId": 2,
+    "Genre": "Dystopian",
+    "ISBN": "978-0-452-28423-4",
+    "ImageName": "1984.jpg"
+  },
+  {
+    "Id": 3,
+    "Title": "Pride and Prejudice",
+    "AuthorId": 3,
+    "Genre": "Romance",
+    "ISBN": "978-0-14-143951-8",
+    "ImageName": "pp.jpg"
+  }
+]
