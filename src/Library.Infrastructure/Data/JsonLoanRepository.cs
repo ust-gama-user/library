@@ -29,6 +29,8 @@ public class JsonLoanRepository : ILoanRepository
 
     public async Task UpdateLoan(Loan loan)
     {
+        await _jsonData.EnsureDataLoaded();
+        
         Loan? existingLoan = null;
         foreach (Loan l in _jsonData.Loans!)
         {

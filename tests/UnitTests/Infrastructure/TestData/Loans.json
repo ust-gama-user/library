@@ -1,0 +1,18 @@
+[
+  {
+    "Id": 1,
+    "BookItemId": 1,
+    "PatronId": 1,
+    "LoanDate": "2024-11-01T00:00:00",
+    "DueDate": "2024-11-15T00:00:00",
+    "ReturnDate": null
+  },
+  {
+    "Id": 2,
+    "BookItemId": 3,
+    "PatronId": 2,
+    "LoanDate": "2024-10-20T00:00:00",
+    "DueDate": "2024-11-03T00:00:00",
+    "ReturnDate": "2024-11-02T00:00:00"
+  }
+]
