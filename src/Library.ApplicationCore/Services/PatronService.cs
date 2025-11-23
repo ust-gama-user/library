@@ -2,13 +2,17 @@ using Library.ApplicationCore;
 using Library.ApplicationCore.Entities;
 using Library.ApplicationCore.Enums;
 
+using Microsoft.Extensions.Logging;
+
 public class PatronService : IPatronService
 {
     private readonly IPatronRepository _patronRepository;
+    private readonly ILogger<PatronService> _logger;
 
-    public PatronService(IPatronRepository patronRepository)
+    public PatronService(IPatronRepository patronRepository, ILogger<PatronService> logger)
     {
         _patronRepository = patronRepository;
+        _logger = logger;
     }
 
     public async Task<MembershipRenewalStatus> RenewMembership(int patronId)
@@ -30,6 +34,7 @@ public class PatronService : IPatronService
             await _patronRepository.UpdatePatron(patron);
             return MembershipRenewalStatus.Success;
         } catch (Exception e) {
+            _logger.LogError(e, "Error renewing membership for patron {PatronId}", patronId);
             return MembershipRenewalStatus.Error;
         }
     }

@@ -204,7 +204,7 @@ public class ConsoleApp
 
     async Task<ConsoleState> PatronDetails()
     {
-        Console.WriteLine($"Name: {selectedPatronDetails.Name}");
+        Console.WriteLine($"Name: {selectedPatronDetails!.Name}");
         Console.WriteLine($"Membership Expiration: {selectedPatronDetails.MembershipEnd}");
         Console.WriteLine();
         Console.WriteLine("Book Loans:");
@@ -257,7 +257,7 @@ public class ConsoleApp
 
     async Task<ConsoleState> LoanDetails()
     {
-        Console.WriteLine($"Book title: {selectedLoanDetails.BookItem!.Book!.Title}");
+        Console.WriteLine($"Book title: {selectedLoanDetails!.BookItem!.Book!.Title}");
         Console.WriteLine($"Book Author: {selectedLoanDetails.BookItem!.Book!.Author!.Name}");
         Console.WriteLine($"Due date: {selectedLoanDetails.DueDate}");
         Console.WriteLine($"Returned: {(selectedLoanDetails.ReturnDate != null).ToString()}");
@@ -272,8 +272,8 @@ public class ConsoleApp
             Console.WriteLine(EnumHelper.GetDescription(status));
 
             // reload loan after extending
-            selectedPatronDetails = (await _patronRepository.GetPatron(selectedPatronDetails.Id))!;
-            selectedLoanDetails = (await _loanRepository.GetLoan(selectedLoanDetails.Id))!;
+            selectedPatronDetails = (await _patronRepository.GetPatron(selectedPatronDetails!.Id))!;
+            selectedLoanDetails = (await _loanRepository.GetLoan(selectedLoanDetails!.Id))!;
             return ConsoleState.LoanDetails;
         }
         else if (action == CommonActions.ReturnLoanedBook)
@@ -359,7 +359,7 @@ public class ConsoleApp
                 selectedBookDetails = await _bookRepository.GetBook(selectedBook.Id);
                 
                 // Display book details
-                Console.WriteLine($"\nBook: {selectedBookDetails.Title}");
+                Console.WriteLine($"\nBook: {selectedBookDetails!.Title}");
                 Console.WriteLine($"Author: {selectedBookDetails.Author?.Name ?? "Unknown"}");
                 Console.WriteLine($"Genre: {selectedBookDetails.Genre}");
                 Console.WriteLine($"ISBN: {selectedBookDetails.ISBN}");

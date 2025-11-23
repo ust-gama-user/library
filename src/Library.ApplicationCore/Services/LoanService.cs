@@ -4,11 +4,17 @@ using Library.ApplicationCore.Enums;
 
 public class LoanService : ILoanService
 {
-    private ILoanRepository _loanRepository;
+    private readonly ILoanRepository _loanRepository;
+    private readonly ILogger<LoanService> _logger;
 
-    public LoanService(ILoanRepository loanRepository)
+    public LoanService(ILoanRepository loanRepository, ILogger<LoanService> logger)
     {
         _loanRepository = loanRepository;
+        _logger = logger;
+    }
+    {
+        _loanRepository = loanRepository;
+        _logger = logger;
     }
 
     public async Task<LoanReturnStatus> ReturnLoan(int loanId)
@@ -29,10 +35,11 @@ public class LoanService : ILoanService
         try
         {
             await _loanRepository.UpdateLoan(loan);
-            return LoanReturnStatus.Success;
-        }
+            _logger.LogError(e, "Error returning loan {LoanId}", loanId);
+            return LoanReturnStatus.Error;
         catch (Exception e)
         {
+            _logger.LogError(e, "Error returning loan {LoanId}: {Message}", loanId, e.Message);
             return LoanReturnStatus.Error;
         }
     }
@@ -60,10 +67,11 @@ public class LoanService : ILoanService
         try
         {
             await _loanRepository.UpdateLoan(loan);
-            return LoanExtensionStatus.Success;
-        }
+            _logger.LogError(e, "Error extending loan {LoanId}", loanId);
+            return LoanExtensionStatus.Error;
         catch (Exception e)
         {
+            _logger.LogError(e, "Error extending loan {LoanId}: {Message}", loanId, e.Message);
             return LoanExtensionStatus.Error;
         }
     }
