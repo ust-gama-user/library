@@ -2,11 +2,12 @@
 using Library.Infrastructure.Data;
 using Library.ApplicationCore;
 using Microsoft.Extensions.Configuration;
+using System.Reflection;
 
 var services = new ServiceCollection();
 
 var configuration = new ConfigurationBuilder()
-.SetBasePath(Directory.GetCurrentDirectory())
+.SetBasePath(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!)
 .AddJsonFile("appSettings.json")
 .Build();
 

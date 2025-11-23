@@ -21,6 +21,7 @@
   <ItemGroup>
     <Content Include="Json\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Json\%(Filename)%(Extension)</Link>
     </Content>
   </ItemGroup>
 
